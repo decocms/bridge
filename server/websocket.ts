@@ -7,6 +7,7 @@
  */
 
 import { config } from "./config.ts";
+import { isOriginAllowed } from "./ws-origin.ts";
 import {
   type ClientFrame,
   type BridgeFrame,
@@ -751,8 +752,13 @@ export async function startWebSocketServer(
   try {
     const server = Bun.serve({
       port,
+      hostname: config.wsHost,
       reusePort: true, // Allow port reuse for faster restarts
       fetch(req, server) {
+        if (!isOriginAllowed(req.headers.get("origin"), config.wsAllowedOrigins)) {
+          return new Response("Forbidden", { status: 403 });
+        }
+
         if (server.upgrade(req)) {
           return;
         }
