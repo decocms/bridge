@@ -15,6 +15,12 @@ export const config = {
   // WebSocket server port for extension connection
   wsPort: parseInt(process.env.WS_PORT || "9999", 10),
 
+  // Interface the WebSocket server binds to (loopback only by default)
+  wsHost: process.env.WS_HOST || "127.0.0.1",
+
+  // Extra browser origins allowed to open the WebSocket (comma-separated)
+  wsAllowedOrigins: (process.env.WS_ALLOWED_ORIGINS || "").split(",").filter(Boolean),
+
   // MCP Mesh connection
   mesh: {
     url: process.env.MESH_URL || "http://localhost:3000",
